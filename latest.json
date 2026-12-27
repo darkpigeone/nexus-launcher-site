@@ -1,8 +1,8 @@
 {
-  "version": "1.1.0",
-  "url": "https://REPLACE-WITH-REAL-RELEASE-URL",
-  "page": "https://github.com/darkpigeone/nexus-launcher-site/releases/tag/v1.1.0",
-  "notes": "Nexus Launcher v1.1.0 — первые публичные релизные изменения. Ссылка на релиз нужно заменить на реальный URL после публикации.",
-  "sha256": "",
-  "size": 0
+  "version": "1.2.0",
+  "url": "https://github.com/darkpigeone/nexus-launcher-site/releases/download/v1.2.0/NLauncher.exe",
+  "page": "https://github.com/darkpigeone/nexus-launcher-site/releases/tag/v1.2.0",
+  "notes": "Nexus Launcher v1.2.0 — автообновление лаунчера, подпись автора на странице «О лаунчере».",
+  "sha256": "508957a26326c34a2f6245734d538af1c3593a0cd7a55052d6e231811e9e321b",
+  "size": 534528
 }
