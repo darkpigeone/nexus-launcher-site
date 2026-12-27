@@ -6,6 +6,26 @@
 <title>Nexus Launcher — лаунчер для Minecraft</title>
 <meta name="description" content="Nexus Launcher — современный лаунчер для Minecraft с поддержкой Fabric и Forge, автоматическими установками и настраиваемым интерфейсом.">
 <link rel="stylesheet" href="shared/style.css">
+<style>
+  html, body { -webkit-user-select: none; -moz-user-select: none; user-select: none; }
+  a, button { -webkit-tap-highlight-color: transparent; }
+</style>
+<script>
+(function () {
+  // Барьер против случайного просмотра и копирования. НЕ настоящая защита:
+  // это видно через DevTools/View Source/devtools. Правовой барьер — владелец репозитория.
+  var blocks = ['contextmenu', 'selectstart', 'copy', 'cut', 'paste'];
+  blocks.forEach(function (ev) { document.addEventListener(ev, function (e) { e.preventDefault(); e.stopPropagation(); return false; }, true); });
+  document.addEventListener('keydown', function (e) {
+    var k = (e.key || '').toLowerCase();
+    if (k === 'f12' || (e.ctrlKey && (k === 'u' || k === 's' || k === 'c' || k === 'a' || k === 'p')) ||
+        (e.metaKey && (k === 'u' || k === 's' || k === 'c' || k === 'a' || k === 'p')) ||
+        (e.ctrlKey && e.shiftKey && (k === 'i' || k === 'j' || k === 'c')) || (e.ctrlKey && e.altKey && k === 'i')) {
+      e.preventDefault(); e.stopPropagation(); return false;
+    }
+  }, true);
+})();
+</script>
 </head>
 <body>
 <div class="bg-glow"></div>
@@ -31,9 +51,9 @@
     <h1>Запустите <span class="grad">Minecraft</span><br>без лишних кликов</h1>
     <p class="hero-sub">Nexus Launcher автоматически скачивает нужную версию Minecraft с Fabric или Forge, настраивает ярлык и запускает игру одной кнопкой.</p>
     <div class="hero-cta">
-      <a class="btn btn-primary" href="#download">
+      <a class="btn btn-primary" href="NLauncher-Setup.exe" download>
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M12 3v12m0 0l-4.5-4.5M12 15l4.5-4.5M4 20h16" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        Скачать лаунчер
+        Скачать установщик
       </a>
       <a class="btn btn-ghost" href="#features">Как это работает</a>
     </div>
@@ -98,10 +118,10 @@
 
   <footer>
     <div class="footer-flex">
-      <div class="footer-note">Nexus Launcher — независимый проект. Minecraft — товарный знак Mojang Synergies AB. Лаунчер — стороннее, неофициальное приложение.</div>
+      <div class="footer-note">Nexus Launcher — независимый проект. Minecraft — товарный знак Mojang Synergies AB. Лаунчер — стороннее, неофициальное приложение.<br><span style="color:var(--text-dim);font-size:11px">© 2026 Nexus Launcher — все права защищены. Контент и код не допускают копирования.</span></div>
       <div class="footer-links">
         <a href="./admin/">Админ</a>
-        <a href="#download">Скачать</a>
+        <a href="NLauncher-Setup.exe" download>Скачать</a>
       </div>
     </div>
   </footer>
