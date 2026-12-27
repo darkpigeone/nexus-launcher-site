@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Админ — Nexus Launcher</title>
+<meta name="description" content="Админ-панель Nexus Launcher: управление релизами и манифестом обновлений.">
+<link rel="stylesheet" href="../shared/style.css">
+</head>
+<body>
+<div class="bg-glow"></div>
+<div class="container">
+
+  <nav class="nav">
+    <a class="brand" href="../">
+      <span class="brand-badge">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M12 2 L22 7 L22 17 L12 22 L2 17 L2 7 Z" fill="url(#g)" opacity="0.9"/><path d="M12 7 L16.5 10 L16.5 14 L12 17 L7.5 14 L7.5 10 Z" fill="#0f0d18"/><circle cx="12" cy="12" r="2.2" fill="#b794f6"/><defs><linearGradient id="g" x1="2" y1="2" x2="22" y2="22"><stop stop-color="#7c5cfc"/><stop offset="1" stop-color="#a855f7"/></linearGradient></defs></svg>
+      </span>
+      <span class="brand-name">Nexus Launcher<small>Админ-панель</small></span>
+    </a>
+    <div class="nav-links">
+      <a href="../">Сайт игроков</a>
+      <a href="./" class="active">Админ</a>
+    </div>
+  </nav>
+
+  <header class="admin-hero">
+    <div class="admin-badge">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2"/><path d="M12 7v5l3 2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      Внутренняя страница
+    </div>
+    <h1>Админ-панель <span class="grad" style="background:linear-gradient(120deg,#e3d8ff,#b794f6 60%,#a855f7);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent">Nexus Launcher</span></h1>
+    <p>Здесь вы управляете манифестом обновлений лаунчера. Заголовок страницы намеренно отличается от публичной — эта страница не предназначена для обычных игроков.</p>
+  </header>
+
+  <div class="admin-wrap">
+    <div class="admin-panel">
+
+      <div class="admin-card">
+        <h2>Статус публикации</h2>
+        <div class="desc">Статус того, что уже доступно лаунчеру через манифест.</div>
+        <div class="field-row">
+          <div class="field">
+            <label>Номер версии</label>
+            <input id="curVersion" type="text" value="1.1.0" readonly>
+          </div>
+          <div class="field">
+            <label>Статус</label>
+            <div><span class="warn-chip"><span class="dot" style="width:6px;height:6px;border-radius:50%;background:var(--amber)"></span>Не опубликовано</span></div>
+          </div>
+        </div>
+        <div class="admin-note">
+          <b>Чего это НЕ делает.</b> Это статическая страница в репозитории. Она не хранит никаких секретов и не даёт реальной защиты доступа: любой, кто знает этот адрес, увидит содержимое страницы. Настоящая защита — доступ к репозиторию на GitHub, где хранится сам сайт и манифест, — у вас как владельца.
+        </div>
+      </div>
+
+      <div class="admin-card">
+        <h2>Манифест обновлений (latest.json)</h2>
+        <div class="desc">Заполните поля — сформированный JSON можно скачать и вставить в репозиторий сайта, чтобы лаунчер видел новые релизы.</div>
+        <div class="field-row">
+          <div class="field">
+            <label>Версия</label>
+            <input id="manifestVersion" type="text" value="1.1.0" placeholder="например, 1.2.0">
+          </div>
+          <div class="field">
+            <label>URL релиза (.zip / .exe)</label>
+            <input id="manifestUrl" type="url" placeholder="https://...">
+          </div>
+        </div>
+        <div class="field">
+          <label>Ссылка на релиз (если есть)</label>
+          <input id="manifestPage" type="url" placeholder="https://github.com/...">
+        </div>
+        <div class="field">
+          <label>Замечания к релизу (Release notes)</label>
+          <textarea id="manifestNotes" placeholder="Что нового в этой версии..."></textarea>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label>SHA-256 (опционально)</label>
+            <input id="manifestSha" type="text" placeholder="hex sha-256">
+          </div>
+          <div class="field">
+            <label>Размер файла (опционально)</label>
+            <input id="manifestSize" type="number" placeholder="bytes">
+          </div>
+        </div>
+        <div class="admin-actions">
+          <button class="btn btn-primary" id="genBtn">Сформировать latest.json</button>
+          <button class="btn btn-ghost" id="copyBtn">Скопировать</button>
+          <button class="btn btn-ghost" id="downloadBtn">Скачать latest.json</button>
+        </div>
+        <div class="code-box" id="manifestOut" style="margin-top:16px;display:none"></div>
+        <p class="admin-note" style="margin-top:14px;display:flex;align-items:center;gap:8px" id="statusLine"><span class="warn-chip"><span class="dot" style="width:6px;height:6px;border-radius:50%;background:var(--amber)"></span>Введите данные и нажмите «Сформировать»</span></p>
+      </div>
+
+      <div class="admin-card">
+        <h2>Инструкция по публикации</h2>
+        <div class="desc">Что нужно сделать, чтобы сайт и манифест стали доступны лаунчеру.</div>
+        <div class="steps">
+          <div class="step"><div class="step-num">1</div><div><h3>Создайте репозиторий на GitHub</h3><p>Опубликуйте содержимое папки <code>site/</code> как GitHub Pages (Settings → Pages → Branch: main).</p></div></div>
+          <div class="step"><div class="step-num">2</div><div><h3>Сформируйте latest.json</h3><p>Заполните форму выше, сгенерируйте JSON, вставьте его как <code>latest.json</code> в корень репозитория.</p></div></div>
+          <div class="step"><div class="step-num">3</div><div><h3>Публикуйте релиз</h3><p>Опубликуйте файлы релиза (NLauncher.exe) как GitHub Releases и указывайте их ссылки в <code>url</code> манифеста.</p></div></div>
+          <div class="step"><div class="step-num">4</div><div><h3>Проверьте на лаунчере</h3><p>Лаунчер проверит <code>latest.json</code> по адресу вашего сайта и предложит обновиться.</p></div></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <footer>
+    <div class="footer-flex">
+      <div class="footer-note">Nexus Launcher · Админ-панель. Публичный версия сайта: <a href="../" style="color:var(--accent-light)">../</a></div>
+      <div class="footer-links"><a href="../">Сменить сайт</a></div>
+    </div>
+  </footer>
+
+</div>
+
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var esc = function (s) {
+    return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  };
+  function quote(s) { return '"' + String(s).replace(/\\/g,'\\\\').replace(/"/g,'\\"').replace(/\n/g,'\\n') + '"'; }
+  function build() {
+    var version = $('manifestVersion').value.trim();
+    var url = $('manifestUrl').value.trim();
+    var page = $('manifestPage').value.trim();
+    var notes = $('manifestNotes').value.trim();
+    var sha = $('manifestSha').value.trim();
+    var size = $('manifestSize').value.trim();
+    if (!version || !url) {
+      setStatus('Заполните версию и URL релиза', false);
+      return null;
+    }
+    var manifest = {
+      version: version,
+      url: url,
+      notes: notes,
+      sha256: sha || undefined,
+      size: size ? parseInt(size, 10) : undefined,
+      page: page || undefined
+    };
+    var json = JSON.stringify(manifest, null, 2);
+    return { json: json, manifest: manifest };
+  }
+  function setStatus(text, ok) {
+    var el = $('statusLine');
+    var cls = ok ? 'ok-chip' : 'warn-chip';
+    el.innerHTML = '<span class="' + cls + '"><span class="dot" style="width:6px;height:6px;border-radius:50%;background:' + (ok ? 'var(--green)' : 'var(--amber)') + '"></span>' + esc(text) + '</span>';
+  }
+  $('genBtn').addEventListener('click', function () {
+    var r = build();
+    if (!r) return;
+    $('manifestOut').style.display = 'block';
+    $('manifestOut').innerHTML = esc(r.json);
+    setStatus('Манифест сформирован — проверьте, что всё верно', true);
+  });
+  $('copyBtn').addEventListener('click', function () {
+    var r = build();
+    if (!r) return;
+    $('manifestOut').style.display = 'block';
+    $('manifestOut').innerHTML = esc(r.json);
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(r.json).then(function () {
+        setStatus('Скопировано в буфер обмена', true);
+      }, function () { setStatus('Не удалось скопировать — выделите текст вручную', false); });
+    } else {
+      var ta = document.createElement('textarea');
+      ta.value = r.json; document.body.appendChild(ta); ta.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(ta);
+      setStatus(ok ? 'Скопировано в буфер обмена' : 'Не удалось скопировать — выделите текст вручную', ok);
+    }
+  });
+  $('downloadBtn').addEventListener('click', function () {
+    var r = build();
+    if (!r) return;
+    var blob = new Blob([r.json], { type: 'application/json' });
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'latest.json';
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    URL.revokeObjectURL(a.href);
+    setStatus('latest.json скачан', true);
+  });
+})();
+</script>
+</body>
+</html>
