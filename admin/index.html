@@ -6,8 +6,39 @@
 <title>Админ — Nexus Launcher</title>
 <meta name="description" content="Админ-панель Nexus Launcher: управление релизами и манифестом обновлений.">
 <link rel="stylesheet" href="../shared/style.css">
+<style>
+.gate-overlay { position: fixed; inset: 0; z-index: 1000; display: flex; align-items: center; justify-content: center; background: rgba(13,11,19,0.96); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); padding: 24px; }
+.gate-overlay.hidden { display: none; }
+.gate-card { width: min(400px, 100%); background: linear-gradient(180deg,#171224 0%,#131019 100%); border: 1px solid rgba(124,92,252,0.28); border-radius: 22px; padding: 38px 32px 28px; text-align: center; box-shadow: 0 30px 80px rgba(0,0,0,0.6), 0 0 0 1px rgba(124,92,252,0.10) inset; }
+.gate-lock { width: 60px; height: 60px; margin: 0 auto 18px; border-radius: 18px; background: linear-gradient(135deg,#7c5cfc,#a855f7); display: flex; align-items: center; justify-content: center; box-shadow: 0 10px 30px rgba(124,92,252,0.45); }
+.gate-card h2 { font-size: 23px; font-weight: 800; color: #fff; margin: 0 0 8px; letter-spacing: -0.02em; }
+.gate-desc { color: #8d86a0; font-size: 13px; line-height: 1.55; margin: 0 0 24px; }
+.gate-card input { width: 100%; padding: 15px 16px; background: #0f0d18; border: 1px solid #2a2540; border-radius: 12px; color: #fff; font-size: 17px; letter-spacing: 0.15em; text-align: center; font-family: inherit; outline: none; box-sizing: border-box; }
+.gate-card input:focus { border-color: #7c5cfc; box-shadow: 0 0 0 3px rgba(124,92,252,0.22); }
+.gate-card .btn-gate { width: 100%; margin-top: 12px; padding: 15px 16px; background: linear-gradient(135deg,#7c5cfc,#a855f7); border: none; border-radius: 12px; color: #fff; font-weight: 700; font-size: 15px; cursor: pointer; font-family: inherit; }
+.gate-card .btn-gate:hover { filter: brightness(1.08); }
+.gate-error { color: #f87171; font-size: 12.5px; margin: 14px 0 0; display: none; }
+.gate-error.show { display: block; }
+.gate-hint { color: #55506a; font-size: 11px; margin: 20px 0 0; line-height: 1.55; }
+body.gate-locked { overflow: hidden; }
+</style>
 </head>
 <body>
+<div class="gate-overlay" id="gateOverlay">
+  <div class="gate-card">
+    <div class="gate-lock">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none"><rect x="4" y="10" width="16" height="10" rx="2" stroke="white" stroke-width="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3" stroke="white" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="15" r="1.6" fill="white"/></svg>
+    </div>
+    <h2>Приватная страница</h2>
+    <p class="gate-desc">Введите пароль для доступа к админ-панели Nexus Launcher.</p>
+    <form id="gateForm" autocomplete="off">
+      <input id="gatePassword" type="password" placeholder="Пароль" autocomplete="current-password">
+      <button type="submit" class="btn-gate">Войти</button>
+    </form>
+    <p id="gateError" class="gate-error">Пароль неверен — попробуйте ещё раз</p>
+    <p class="gate-hint">Доступ — только для владельца. Подсказка по входу — у владельца репозитория на GitHub.</p>
+  </div>
+</div>
 <div class="bg-glow"></div>
 <div class="container">
 
@@ -117,6 +148,49 @@
 
 </div>
 
+<script>
+// Password gate — client-side barrier (not real security). Hashes the input with
+// SHA-256 and compares against a stored hash; the plaintext password is never in the source.
+(function () {
+  var HASH = '969b9c411ac65184c158f9ea47ae37217824b3fa696d6930e5253e6e93cd3da3';
+  var SESSION_KEY = 'nlAdminUnlocked';
+  var overlay = document.getElementById('gateOverlay');
+  var form = document.getElementById('gateForm');
+  var input = document.getElementById('gatePassword');
+  var error = document.getElementById('gateError');
+
+  function stored() { try { return sessionStorage.getItem(SESSION_KEY) === '1'; } catch (e) { return false; } }
+  function unlock() { try { sessionStorage.setItem(SESSION_KEY, '1'); } catch (e) {} overlay.classList.add('hidden'); document.body.classList.remove('gate-locked'); }
+  function lock() { overlay.classList.remove('hidden'); document.body.classList.add('gate-locked'); setTimeout(function () { try { input.focus(); } catch (e) {} }, 60); }
+
+  async function sha256(text) {
+    var buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
+    var arr = Array.from(new Uint8Array(buf));
+    return arr.map(function (b) { return b.toString(16).padStart(2, '0'); }).join('');
+  }
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var pw = input.value.trim();
+    if (!pw) return;
+    error.classList.remove('show');
+    sha256(pw).then(function (h) {
+      if (h === HASH) { unlock(); }
+      else {
+        error.textContent = 'Пароль неверен — попробуйте ещё раз';
+        error.classList.add('show');
+        input.value = '';
+        try { input.focus(); } catch (e2) {}
+      }
+    }).catch(function () {
+      error.textContent = 'Не удалось проверить пароль — обновите страницу и попробуйте снова';
+      error.classList.add('show');
+    });
+  });
+
+  if (stored()) { unlock(); } else { lock(); }
+})();
+</script>
 <script>
 (function () {
   var $ = function (id) { return document.getElementById(id); };
