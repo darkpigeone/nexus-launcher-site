@@ -1,8 +1,8 @@
 {
-  "version": "1.2.0",
-  "url": "https://github.com/darkpigeone/nexus-launcher-site/releases/download/v1.2.0/NLauncher.exe",
-  "page": "https://github.com/darkpigeone/nexus-launcher-site/releases/tag/v1.2.0",
-  "notes": "Nexus Launcher v1.2.0 — автообновление лаунчера, подпись автора на странице «О лаунчере».",
-  "sha256": "508957a26326c34a2f6245734d538af1c3593a0cd7a55052d6e231811e9e321b",
-  "size": 534528
+  "version": "1.2.1",
+  "url": "https://darkpigeone.github.io/nexus-launcher-site/NLauncher.exe",
+  "page": "https://darkpigeone.github.io/nexus-launcher-site/",
+  "notes": "Nexus Launcher v1.2.1 — система скинов Ely.by как в PineconeMC: официальный патч Authlib Ely.by подключается при каждом запуске, скин профиля и других игроков берётся из системы скинов Ely.by; вкладка «Скины» показывает ваш скин с ely.by.",
+  "sha256": "935e2f0f0d5ff6681438867cb0d36871dd972e65e6b9f097d77cdd3fca863cda",
+  "size": 546816
 }
