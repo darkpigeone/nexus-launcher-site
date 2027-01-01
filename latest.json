@@ -1,8 +1,8 @@
 {
-  "version": "1.2.1",
+  "version": "1.2.2",
   "url": "https://darkpigeone.github.io/nexus-launcher-site/NLauncher.exe",
   "page": "https://darkpigeone.github.io/nexus-launcher-site/",
-  "notes": "Nexus Launcher v1.2.1 — система скинов Ely.by как в PineconeMC: официальный патч Authlib Ely.by подключается при каждом запуске, скин профиля и других игроков берётся из системы скинов Ely.by; вкладка «Скины» показывает ваш скин с ely.by.",
-  "sha256": "935e2f0f0d5ff6681438867cb0d36871dd972e65e6b9f097d77cdd3fca863cda",
-  "size": 546816
+  "notes": "Nexus Launcher v1.2.2 — исправлено отображение скинов на 1.21.4+: официальный патч Authlib Ely.by подключается для версий до 1.21.2, а для новых версий Fabric скины профиля и других игроков (Ely.by и Mojang) грузит CustomSkinLoader с источником Ely.by, поэтому скины видны и на offline-mode серверах.",
+  "sha256": "fe3c9cb4e68897fab3739259d835ef0a796cba993b18be017e3538e01b4e1c60",
+  "size": 547840
 }
