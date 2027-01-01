@@ -1,8 +1,8 @@
 {
-  "version": "1.2.4",
+  "version": "1.2.5",
   "url": "https://darkpigeone.github.io/nexus-launcher-site/NLauncher.exe",
   "page": "https://darkpigeone.github.io/nexus-launcher-site/",
-  "notes": "Nexus Launcher v1.2.4 — теперь видны скины, поставленные командой на сервере (/skin set, /skin url, /skins): CustomSkinLoader сначала использует скин, который присылает сервер, а если его нет — ищет ник в Ely.by, Mojang и TLauncher.",
-  "sha256": "2bf854206ae0fed0312650f02a75b6b99dadf77c273d87a56ca5021d5588b3ef",
-  "size": 544768
+  "notes": "Nexus Launcher v1.2.5 — ускорены запуск игры и загрузка версий: метаданные версий и загрузчиков кэшируются на диске и загружаются параллельно, установленный профиль Fabric берётся с диска без сетевого запроса, уже скачанные библиотеки и ресурсы не пересчитываются по SHA-1 при каждом запуске, загрузка идёт в 16–24 потока.",
+  "sha256": "095a37e92b2bd75ba76e2849f8415b11a06939dfe0a305def6a0918f7d04c6a5",
+  "size": 547840
 }
