@@ -1,8 +1,8 @@
 {
-  "version": "1.2.3",
+  "version": "1.2.4",
   "url": "https://darkpigeone.github.io/nexus-launcher-site/NLauncher.exe",
   "page": "https://darkpigeone.github.io/nexus-launcher-site/",
-  "notes": "Nexus Launcher v1.2.3 — скины других игроков на серверах теперь загружаются быстро: из CustomSkinLoader убраны медленные и недоступные источники (LittleSkin, BlessingSkin, Glitchless, MinecraftCapes, OptiFine, CloakPlus), оставлены Ely.by, Mojang и TLauncher; старые кэши автоматически очищаются.",
-  "sha256": "6d6305319247f0598f2904a99aee478323ec25e249ca6c30b22140b3451eed80",
+  "notes": "Nexus Launcher v1.2.4 — теперь видны скины, поставленные командой на сервере (/skin set, /skin url, /skins): CustomSkinLoader сначала использует скин, который присылает сервер, а если его нет — ищет ник в Ely.by, Mojang и TLauncher.",
+  "sha256": "2bf854206ae0fed0312650f02a75b6b99dadf77c273d87a56ca5021d5588b3ef",
   "size": 544768
 }
